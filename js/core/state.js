@@ -18,16 +18,37 @@ const defaults = {
   gadgets: ['clock', 'weather', 'meter'],
   iconPositions: {},
   notepadDrafts: {},
-  firstRun: true
+  firstRun: true,
+  pc:        { name: 'GPTDOWS-PC', workgroup: 'РАБОЧАЯ ГРУППА', desc: '' },
+  audio:     { output: 'Динамики (Aero HD Audio)', bass: 40, treble: 55,
+               balance: 0, enhance: true, startupSound: true },
+  display:   { brightness: 100, contrast: 100, saturation: 100,
+               hdr: false, nightLight: false, scale: 100 },
+  avast:     { enabled: true, realtime: true, lastScan: null, threats: [], quarantine: [] },
+  sysGuardTries: 0
 };
 
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/** Глубокое слияние: значения из saved переписывают defaults, но вложенные объекты дополняются. */
+function deepMerge(saved, base){
+  const out = { ...base };
+  for(const k of Object.keys(saved)){
+    if(saved[k] && typeof saved[k] === 'object' && !Array.isArray(saved[k]) &&
+       base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])){
+      out[k] = deepMerge(saved[k], base[k]);
+    } else {
+      out[k] = saved[k];
+    }
+  }
+  return out;
+}
 
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(!raw) return clone(defaults);
-    return { ...clone(defaults), ...JSON.parse(raw) };
+    return deepMerge(JSON.parse(raw), clone(defaults));
   }catch{
     return clone(defaults);
   }

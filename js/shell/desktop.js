@@ -131,6 +131,9 @@ function iconMenu(x, y, def){
 }
 
 async function renameItem(def){
+  if(!def.path) return;
+  const { isProtected, refuse } = await import('../core/guard.js');
+  if(isProtected(def.path)){ refuse(def.path); return; }
   const name = await dialog.prompt('Новое имя:', { title:'Переименование', value:def.label });
   if(!name || name === def.label) return;
   try{ fs.rename(def.path, name); }
@@ -138,6 +141,9 @@ async function renameItem(def){
 }
 
 async function deleteItem(def){
+  if(!def.path) return;
+  const { isProtected, refuse } = await import('../core/guard.js');
+  if(isProtected(def.path)){ refuse(def.path); return; }
   const ok = await dialog.confirm(`Удалить «${def.label}»?`, { title:'Удаление' });
   if(ok) fs.remove(def.path);
 }

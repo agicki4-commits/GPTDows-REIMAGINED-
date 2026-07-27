@@ -186,7 +186,47 @@ up:   () => `<path d="M24 38V12M12 24L24 11l12 13" stroke="currentColor" stroke-
 refresh: () => `<path d="M39 24a15 15 0 1 1-4.6-10.8M39 6v9h-9" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
 plus: () => `<path d="M24 10v28M10 24h28" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>`,
 check: () => `<path d="M10 25l10 10 19-22" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-arrowRight: () => `<path d="M18 10l14 14-14 14" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+arrowRight: () => `<path d="M18 10l14 14-14 14" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+display: (u) => `
+  <defs>${G('dsp'+u,'#e6f0fa','#a0b8cf')}${G('scr'+u,'#6bc0f5','#1f6fb2')}</defs>
+  <rect x="4" y="8" width="40" height="27" rx="2.5" fill="url(#dsp${u})" stroke="#6f8497"/>
+  <rect x="7" y="11" width="34" height="21" rx="1.5" fill="url(#scr${u})"/>
+  <path d="M7 12h34v7c-9 3-25 3-34 0z" fill="#fff" opacity=".3"/>
+  <path d="M18 35h12l2 5H16z" fill="#b9c8d6"/><rect x="12" y="39" width="24" height="3" rx="1.5" fill="#8fa3b7"/>`,
+
+speaker: (u) => `
+  <defs>${G('spk'+u,'#f0f6fb','#a6bbd0')}${G('spk2'+u,'#5fa8de','#2270b5')}</defs>
+  <path d="M12 18l8-6v24l-8-6z" fill="url(#spk2${u})" stroke="#15558f"/>
+  <rect x="6" y="18" width="7" height="12" rx="2" fill="url(#spk${u})" stroke="#6f8497"/>
+  <path d="M25 15a10 10 0 0 1 0 18" stroke="url(#spk2${u})" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M30 10a17 17 0 0 1 0 28" stroke="url(#spk2${u})" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"/>
+  <path d="M35 6a23 23 0 0 1 0 36" stroke="url(#spk2${u})" stroke-width="3" fill="none" stroke-linecap="round" opacity=".35"/>`,
+
+disk: (u) => `
+  <defs>${G('dk'+u,'#eef4fa','#a9bdd0')}</defs>
+  <circle cx="24" cy="24" r="19" fill="url(#dk${u})" stroke="#6f8497"/>
+  <circle cx="24" cy="24" r="14" fill="none" stroke="#c4d4e4" stroke-width="1.5"/>
+  <circle cx="24" cy="24" r="5" fill="#6f8497"/>
+  <circle cx="24" cy="24" r="2" fill="#c4d4e4"/>
+  <path d="M6 16a19 19 0 0 1 36 0c-6 5-30 5-36 0z" fill="#fff" opacity=".28"/>`,
+
+shield: (u) => `
+  <defs>${G('sh'+u,'#f5a623','#d4840c')}${G('sh2'+u,'#fff6e0','#ffd48a')}</defs>
+  <path d="M24 4L7 11v14c0 11 8 17 17 20 9-3 17-9 17-20V11z" fill="url(#sh${u})" stroke="#8f5800"/>
+  <path d="M24 8L11 13v12c0 9 6 14 13 16 7-2 13-7 13-16V13z" fill="url(#sh2${u})" opacity=".55"/>
+  <path d="M17 24l5 5 9-11" stroke="#2c7a2c" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 11l17-7 17 7c-11 2-23 2-34 0z" fill="#fff" opacity=".32"/>`,
+
+bug: (u) => `
+  <defs>${G('bg'+u,'#5c7183','#2a3b4b')}</defs>
+  <ellipse cx="24" cy="27" rx="12" ry="14" fill="url(#bg${u})" stroke="#1a2735"/>
+  <circle cx="24" cy="15" r="5" fill="#3a4c5e" stroke="#1a2735"/>
+  <g stroke="#1a2735" stroke-width="2.2" stroke-linecap="round">
+    <path d="M12 21l-6-3M36 21l6-3M10 28l-7 0M38 28l7 0M12 35l-6 3M36 35l6 3"/>
+  </g>
+  <circle cx="21" cy="14" r="1.2" fill="#ff6b5a"/><circle cx="27" cy="14" r="1.2" fill="#ff6b5a"/>
+  <path d="M13 18a12 12 0 0 1 22 0c-7 2-15 2-22 0z" fill="#fff" opacity=".28"/>`
 };
 
 let uid = 0;

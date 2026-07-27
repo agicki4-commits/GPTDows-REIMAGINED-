@@ -15,7 +15,8 @@ export const apps = [
   { id:'store',    name:'Магазин',          iconName:'store',    desc:'Каталог приложений',  load:() => import('../apps/store.js') },
   { id:'taskmgr',  name:'Диспетчер задач',  iconName:'taskmgr',  desc:'Процессы и нагрузка', load:() => import('../apps/taskmgr.js') },
   { id:'settings', name:'Параметры',        iconName:'settings', desc:'Настройка системы',   load:() => import('../apps/settings.js'),  onDesktop:true, pinned:true },
-  { id:'about',    name:'О системе',        iconName:'info',     desc:'Сведения о GPTDows',  load:() => import('../apps/about.js') }
+  { id:'about',    name:'О системе',        iconName:'info',     desc:'Сведения о GPTDows',  load:() => import('../apps/about.js') },
+  { id:'avast',    name:'Avast Antivirus',  iconName:'shield',   desc:'Защита от угроз',     load:() => import('../apps/avast.js'),     onDesktop:true, pinned:true }
 ];
 
 export const byId = (id) => apps.find(a => a.id === id);

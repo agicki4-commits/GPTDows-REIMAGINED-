@@ -43,6 +43,8 @@ export function launch(){
         <h3 style="margin:22px 0 8px;font-size:14px">Сведения о системе</h3>
         <table>
           <tr><td>Пользователь</td><td>${wm.escapeHtml(state.user.name)}</td></tr>
+          <tr><td>Имя компьютера</td><td>${wm.escapeHtml(state.pc?.name || 'GPTDOWS-PC')}</td></tr>
+          <tr><td>Рабочая группа</td><td>${wm.escapeHtml(state.pc?.workgroup || 'РАБОЧАЯ ГРУППА')}</td></tr>
           <tr><td>Процессор</td><td>Neural Core i9 «Transformer» @ 4.20 ГГц</td></tr>
           <tr><td>Логических ядер</td><td>${navigator.hardwareConcurrency || 8}</td></tr>
           <tr><td>Память</td><td>${navigator.deviceMemory || 16} ГБ</td></tr>

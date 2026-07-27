@@ -242,6 +242,8 @@ export function launch(args = {}){
   });
 
   async function doRename(path){
+    const { isProtected, refuse } = await import('../core/guard.js');
+    if(isProtected(path)){ refuse(path, root); return; }
     const cur = fs.baseName(path);
     const name = await dialog.prompt('Новое имя:', { title:'Переименование', value:cur, host:root });
     if(!name || name === cur) return;
@@ -250,6 +252,8 @@ export function launch(args = {}){
   }
 
   async function doDelete(path){
+    const { isProtected, refuse } = await import('../core/guard.js');
+    if(isProtected(path)){ refuse(path, root); return; }
     const ok = await dialog.confirm(`Удалить «${fs.baseName(path)}»?`, { title:'Удаление', host:root });
     if(ok){ fs.remove(path); render(); }
   }
