@@ -1,0 +1,124 @@
+/* ==========================================================================
+   GPTDows [REIMAGINED] — база: сброс, токены, элементы управления
+   ========================================================================== */
+
+:root{
+  /* Акцент (меняется в Настройках -> Персонализация) */
+  --accent-h: 205;
+  --accent-s: 85%;
+  --accent-l: 55%;
+  --accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-soft: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / .35);
+  --accent-glow: hsl(var(--accent-h) 100% 70% / .55);
+  --accent-deep: hsl(var(--accent-h) 70% 22%);
+
+  /* Стекло Aero */
+  --glass-tint: hsl(var(--accent-h) 60% 60% / .18);
+  --glass-blur: 22px;
+  --glass-sat: 150%;
+  --glass-bg: linear-gradient(180deg,
+      hsl(var(--accent-h) 45% 88% / .30) 0%,
+      hsl(var(--accent-h) 45% 70% / .16) 42%,
+      hsl(var(--accent-h) 50% 40% / .20) 43%,
+      hsl(var(--accent-h) 50% 50% / .26) 100%);
+  --glass-border: rgba(255,255,255,.55);
+  --glass-border-in: rgba(255,255,255,.30);
+  --glass-shadow: 0 18px 50px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35);
+
+  --text: #f2f8ff;
+  --text-dim: rgba(238,246,255,.72);
+  --text-dark: #12222f;
+
+  /* Клиентская область приложений (светлая, как в Win7) */
+  --client-bg: #f2f6fb;
+  --client-line: #c8d6e5;
+  --client-text: #17242f;
+
+  --radius-win: 9px;
+  --radius-sm: 4px;
+  --tb-h: 44px;          /* высота панели задач */
+  --title-h: 32px;
+
+  --ease-aero: cubic-bezier(.22,.61,.36,1);
+  --font: "Segoe UI", Selawik, Tahoma, "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  --mono: "Consolas", "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html, body{
+  height:100%; margin:0; padding:0;
+  overflow:hidden;
+  font-family: var(--font);
+  font-size:13px;
+  color: var(--text);
+  background:#04070c;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body{ user-select:none; -webkit-user-select:none; touch-action: manipulation; }
+
+.hidden{ display:none !important; }
+.fullscreen-layer{ position:fixed; inset:0; z-index:9000; }
+
+img{ -webkit-user-drag:none; user-drag:none; }
+button{ font-family:inherit; font-size:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+input, textarea, select{ font-family:inherit; font-size:inherit; }
+::selection{ background: var(--accent); color:#fff; }
+
+/* --------------------------------------------------------- скроллбары */
+.scroll, .scroll *{ scrollbar-width:thin; scrollbar-color: rgba(120,160,200,.65) transparent; }
+::-webkit-scrollbar{ width:15px; height:15px; }
+::-webkit-scrollbar-track{ background:linear-gradient(90deg,#eef3f9,#e2eaf3); border-left:1px solid #cfdae7; }
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#fdfefe,#dae6f2 45%,#c6d6e8 46%,#e2ecf7);
+  border:1px solid #a8bdd2; border-radius:3px; min-height:28px;
+  box-shadow: inset 0 1px 0 #fff;
+}
+::-webkit-scrollbar-thumb:hover{ background:linear-gradient(180deg,#fff,#d7ecff 45%,#bfe0fb 46%,#e6f5ff); border-color:#7fb2dd; }
+::-webkit-scrollbar-thumb:active{ background:linear-gradient(180deg,#cfe8fb,#a9d4f5 45%,#8fc4ef 46%,#c3e4fc); }
+::-webkit-scrollbar-corner{ background:#e6edf5; }
+
+/* --------------------------------------------------------- кнопки (светлая тема клиента) */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:24px; padding:4px 14px;
+  color:#16232e; white-space:nowrap;
+  background:linear-gradient(180deg,#fdfefe 0%,#eef4fa 45%,#dfe9f4 46%,#eff5fb 100%);
+  border:1px solid #9fb6cc; border-radius:3px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 1px rgba(0,0,0,.06);
+  transition: background .12s var(--ease-aero), border-color .12s, box-shadow .12s;
+}
+.btn:hover{
+  background:linear-gradient(180deg,#f4fbff 0%,#e3f3ff 45%,#cbe9ff 46%,#e6f6ff 100%);
+  border-color:#5fa5da; box-shadow: inset 0 1px 0 #fff, 0 0 6px rgba(90,170,235,.55);
+}
+.btn:active{ background:linear-gradient(180deg,#cde6f8,#a9d3f2 45%,#95c8ee 46%,#c4e2f9); border-color:#4a90c8; box-shadow: inset 0 2px 4px rgba(0,60,110,.25); }
+.btn:disabled{ opacity:.5; cursor:default; filter:grayscale(.6); }
+.btn.primary{ border-color:#4b8fc4; background:linear-gradient(180deg,#f0f9ff,#d6ecfd 45%,#b9dcf8 46%,#dcf1ff); font-weight:600; }
+.btn.icon{ padding:4px 8px; }
+
+/* --------------------------------------------------------- поля ввода */
+.field{
+  background:#fff; color:#16232e;
+  border:1px solid #a9bdd0; border-radius:2px;
+  padding:4px 7px; outline:none;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.10);
+}
+.field:focus{ border-color: var(--accent); box-shadow: inset 0 1px 2px rgba(0,0,0,.08), 0 0 5px var(--accent-soft); }
+
+/* --------------------------------------------------------- утилиты */
+.row{ display:flex; align-items:center; gap:8px; }
+.col{ display:flex; flex-direction:column; }
+.grow{ flex:1 1 auto; min-width:0; min-height:0; }
+.sep-v{ width:1px; align-self:stretch; margin:3px 4px; background:linear-gradient(180deg,transparent,#b9c9d9,transparent); }
+.ellipsis{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.muted{ color:#5c7183; }
+
+/* Иконки-SVG выравниваем как текст */
+svg{ display:block; flex:none; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
