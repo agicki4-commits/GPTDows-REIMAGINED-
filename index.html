@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1c2e">
+<title>GPTDows [REIMAGINED]</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2338a1f0'/><circle cx='50' cy='42' r='34' fill='%23bfe8ff' opacity='.55'/></svg>">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/glass.css">
+<link rel="stylesheet" href="styles/boot.css">
+<link rel="stylesheet" href="styles/desktop.css">
+<link rel="stylesheet" href="styles/window.css">
+<link rel="stylesheet" href="styles/taskbar.css">
+<link rel="stylesheet" href="styles/start.css">
+<link rel="stylesheet" href="styles/gadgets.css">
+<link rel="stylesheet" href="styles/apps.css">
+</head>
+<body>
+
+<!-- ============ ЭКРАН ЗАГРУЗКИ (BIOS + логотип) ============ -->
+<div id="boot-screen" class="fullscreen-layer">
+  <div class="bios" id="bios">
+    <pre class="bios-head">GPTDows BIOS v4.2.0  ·  (C) AGICKI4 MEGATRENDS
+CPU : Neural Core i9 "Transformer" @ 4.20 GHz
+RAM : 16384 MB OK</pre>
+    <pre class="bios-log" id="bios-log"></pre>
+  </div>
+  <div class="boot-logo" id="boot-logo">
+    <div class="orb-flag">
+      <span class="pane p1"></span><span class="pane p2"></span>
+      <span class="pane p3"></span><span class="pane p4"></span>
+    </div>
+    <div class="boot-title">GPTDows <em>[REIMAGINED]</em></div>
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-hint">Запуск GPTDows…</div>
+  </div>
+</div>
+
+<!-- ============ ЭКРАН ВХОДА ============ -->
+<div id="login-screen" class="fullscreen-layer hidden">
+  <div class="login-inner">
+    <div class="login-user" id="login-user">
+      <div class="login-avatar" id="login-avatar"></div>
+      <div class="login-name" id="login-name">Пользователь</div>
+      <div class="login-row">
+        <input type="password" id="login-pass" placeholder="Пароль (можно пустой)" autocomplete="off">
+        <button class="login-go" id="login-go" title="Войти">→</button>
+      </div>
+      <div class="login-hint">Подсказка: просто нажмите Enter</div>
+    </div>
+  </div>
+  <div class="login-bottom">
+    <button class="login-power" id="login-power">⏻</button>
+    <span class="login-brand">GPTDows <b>[REIMAGINED]</b></span>
+  </div>
+</div>
+
+<!-- ============ РАБОЧИЙ СТОЛ ============ -->
+<div id="shell" class="hidden">
+  <div id="wallpaper"></div>
+  <div id="desktop">
+    <div id="desktop-icons"></div>
+    <div id="selection-box" class="hidden"></div>
+  </div>
+
+  <div id="gadgets"></div>
+  <div id="windows"></div>
+  <div id="flip3d" class="hidden"><div class="flip-stage" id="flip-stage"></div><div class="flip-label" id="flip-label"></div></div>
+
+  <!-- Панель задач -->
+  <div id="taskbar">
+    <button id="start-orb" title="Пуск">
+      <span class="orb-flag small">
+        <span class="pane p1"></span><span class="pane p2"></span>
+        <span class="pane p3"></span><span class="pane p4"></span>
+      </span>
+    </button>
+    <div id="task-buttons"></div>
+    <div id="tray">
+      <div class="tray-icons" id="tray-icons"></div>
+      <button class="tray-clock" id="tray-clock"><span id="clock-time">--:--</span><span id="clock-date">--.--.----</span></button>
+      <button id="show-desktop" title="Свернуть все окна"></button>
+    </div>
+  </div>
+
+  <div id="start-menu" class="hidden"></div>
+  <div id="flyouts"></div>
+  <div id="toasts"></div>
+  <div id="menus"></div>
+  <div id="thumbs"></div>
+</div>
+
+<!-- ============ ЭКРАН ВЫКЛЮЧЕНИЯ ============ -->
+<div id="power-screen" class="fullscreen-layer hidden">
+  <div class="power-inner">
+    <div class="spinner"></div>
+    <div class="power-text" id="power-text">Завершение работы…</div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<noscript><p style="color:#fff;padding:2rem;font:16px sans-serif">Для работы GPTDows нужен JavaScript.</p></noscript>
+</body>
+</html>

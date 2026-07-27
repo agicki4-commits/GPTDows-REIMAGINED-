@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Гаджеты боковой панели (часы, погода, монитор ресурсов, заметка)
+   ========================================================================== */
+
+#gadgets{ position:absolute; inset:0 0 var(--tb-h) 0; z-index:10; pointer-events:none; }
+
+.gadget{
+  position:absolute; pointer-events:auto;
+  border-radius:8px; padding:10px;
+  background: linear-gradient(180deg, rgba(240,248,255,.28), rgba(90,150,205,.20) 50%, rgba(20,55,90,.32));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.55);
+  color:#f0f8ff; font-size:12px;
+  transition: box-shadow .2s var(--ease-aero);
+}
+.gadget:hover{ box-shadow: 0 14px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(190,230,255,.6), inset 0 1px 0 rgba(255,255,255,.7); }
+.gadget .g-close{
+  position:absolute; right:5px; top:5px; width:17px; height:17px; border-radius:50%;
+  font-size:11px; line-height:1; color:#0f2231; opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(200,225,245,.85));
+  border:1px solid rgba(255,255,255,.9);
+  transition:opacity .18s;
+}
+.gadget:hover .g-close{ opacity:1; }
+.gadget .g-close:hover{ background:#e04a3a; color:#fff; }
+.gadget .g-title{ font-size:11px; text-transform:uppercase; letter-spacing:.07em; opacity:.72; margin-bottom:6px; }
+
+/* ------------------------------------------------------------ часы */
+.gadget.clock{ width:142px; height:142px; padding:0; border-radius:50%; display:grid; place-items:center; }
+.gadget.clock .g-close{ right:8px; top:8px; }
+.clock-face{
+  position:relative; width:118px; height:118px; border-radius:50%;
+  background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.55), rgba(190,225,250,.20) 55%, rgba(30,70,110,.35));
+  border:2px solid rgba(255,255,255,.55);
+  box-shadow: inset 0 2px 12px rgba(255,255,255,.5), inset 0 -8px 18px rgba(0,40,80,.35);
+}
+.clock-face .tick{ position:absolute; left:50%; top:4px; width:2px; height:7px; background:rgba(255,255,255,.75); transform-origin:50% 55px; border-radius:1px; }
+.clock-face .tick.major{ height:11px; width:2.5px; background:#fff; }
+.hand{ position:absolute; left:50%; bottom:50%; transform-origin:50% 100%; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.6); }
+.hand.h{ width:4px; height:30px; margin-left:-2px; background:#f3faff; }
+.hand.m{ width:3px; height:43px; margin-left:-1.5px; background:#e6f4ff; }
+.hand.s{ width:1.6px; height:49px; margin-left:-.8px; background:#ff8a6a; }
+.clock-pin{ position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; box-shadow:0 0 6px rgba(0,0,0,.5); }
+
+/* ------------------------------------------------------------ погода */
+.gadget.weather{ width:168px; }
+.wx-row{ display:flex; align-items:center; gap:10px; }
+.wx-temp{ font-size:30px; font-weight:200; line-height:1; }
+.wx-ico{ width:44px; height:44px; filter:drop-shadow(0 2px 5px rgba(0,0,0,.4)); }
+.wx-city{ font-size:12.5px; font-weight:600; }
+.wx-desc{ font-size:11.5px; opacity:.78; }
+.wx-days{ display:flex; justify-content:space-between; gap:4px; margin-top:9px; padding-top:8px; border-top:1px solid rgba(255,255,255,.22); }
+.wx-day{ text-align:center; font-size:10.5px; opacity:.85; }
+.wx-day b{ display:block; font-size:11.5px; font-weight:600; margin-top:2px; }
+
+/* ------------------------------------------------------------ ресурсы */
+.gadget.meter{ width:168px; }
+.meter-row{ display:flex; align-items:center; gap:9px; margin-bottom:9px; }
+.meter-row:last-child{ margin-bottom:0; }
+.gauge{ position:relative; width:52px; height:52px; flex:none; }
+.gauge svg{ transform:rotate(-90deg); }
+.gauge .g-bg{ stroke:rgba(255,255,255,.20); }
+.gauge .g-fg{ stroke:url(#gaugeGrad); transition: stroke-dashoffset .6s var(--ease-aero); }
+.gauge .g-val{
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-size:12px; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+.meter-label{ font-size:11.5px; }
+.meter-label b{ display:block; font-size:12.5px; font-weight:600; }
+.meter-label span{ opacity:.7; font-size:10.5px; }
+
+/* ------------------------------------------------------------ заметка */
+.gadget.note{ width:186px; }
+.gadget.note textarea{
+  width:100%; height:118px; resize:none; outline:none;
+  padding:8px; border-radius:4px; font-size:12px; line-height:1.45;
+  color:#2a2416; background:linear-gradient(180deg,#fff9d9,#ffeeae);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow: inset 0 1px 3px rgba(120,95,20,.18);
+  font-family:"Segoe Print","Comic Sans MS",var(--font);
+}

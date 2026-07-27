@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Окна: рамка Aero, заголовок, кнопки, привязка (Aero Snap), анимации
+   ========================================================================== */
+
+#windows{ position:absolute; inset:0 0 var(--tb-h) 0; z-index:20; pointer-events:none; }
+.window{ pointer-events:auto; }
+
+.window{
+  position:absolute;
+  display:flex; flex-direction:column;
+  min-width:260px; min-height:150px;
+  border-radius: var(--radius-win);
+  border:1px solid rgba(255,255,255,.55);
+  background: var(--glass-bg), var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 22px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.6);
+  animation: winOpen .22s var(--ease-aero);
+  will-change: transform, width, height;
+}
+@keyframes winOpen{ from{ opacity:0; transform:scale(.92) translateY(10px) } to{ opacity:1; transform:none } }
+
+.window.inactive{
+  --glass-blur: 16px;
+  border-color: rgba(255,255,255,.32);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.42);
+  filter: saturate(.75) brightness(.94);
+}
+.window.closing{ animation: winClose .18s var(--ease-aero) forwards; }
+@keyframes winClose{ to{ opacity:0; transform:scale(.94) } }
+
+.window.minimizing{ animation: winMin .24s var(--ease-aero) forwards; }
+@keyframes winMin{ to{ opacity:0; transform:scale(.35) translateY(50vh) } }
+
+.window.maximized{ border-radius:0; }
+.window.snapping{ transition: left .16s var(--ease-aero), top .16s var(--ease-aero), width .16s var(--ease-aero), height .16s var(--ease-aero); }
+
+/* ------------------------------------------------------------ заголовок */
+.w-title{
+  position:relative; z-index:2;
+  display:flex; align-items:center; gap:8px;
+  height: var(--title-h); padding:0 6px 0 9px;
+  cursor:default; flex:none;
+  border-top-left-radius: var(--radius-win); border-top-right-radius: var(--radius-win);
+}
+.w-title::before{ /* глянец заголовка */
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.10) 55%, rgba(255,255,255,.02));
+}
+.w-title .w-ico{ width:17px; height:17px; flex:none; filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.w-title .w-text{
+  font-size:12.5px; font-weight:600; letter-spacing:.01em;
+  color:#0f2231;
+  text-shadow: 0 0 6px rgba(255,255,255,.95), 0 0 12px rgba(255,255,255,.85), 0 1px 0 rgba(255,255,255,.9);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.window.inactive .w-title .w-text{ color:#33485a; opacity:.8; }
+
+.w-btns{ margin-left:auto; display:flex; gap:1px; align-items:center; }
+.w-btn{
+  width:29px; height:21px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,255,255,.5); border-radius:3px;
+  background:linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.12) 50%, rgba(160,200,235,.22));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75);
+  color:#0d2030;
+}
+.w-btn svg{ width:11px; height:11px; }
+.w-btn:hover{ background:linear-gradient(180deg, rgba(230,246,255,.95), rgba(170,220,255,.8)); box-shadow: inset 0 1px 0 #fff, 0 0 8px rgba(120,200,255,.8); }
+.w-btn:active{ background:linear-gradient(180deg, rgba(150,205,245,.95), rgba(100,170,225,.9)); }
+.w-btn.close{ width:45px; background:linear-gradient(180deg, rgba(255,150,140,.55), rgba(215,60,50,.55)); border-color:rgba(255,190,180,.7); color:#fff; }
+.w-btn.close:hover{ background:linear-gradient(180deg,#ff8c7d,#e0392a); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 12px rgba(255,90,70,.85); }
+.w-btn.close:active{ background:linear-gradient(180deg,#d8382a,#a8241a); }
+
+/* ------------------------------------------------------------ тело окна */
+.w-body{
+  position:relative; z-index:2;
+  flex:1 1 auto; margin:0 4px 4px; min-height:0;
+  background: var(--client-bg); color: var(--client-text);
+  border:1px solid rgba(0,0,0,.35);
+  border-radius:2px;
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.window.maximized .w-body{ margin:0 3px 3px; }
+.w-body.no-chrome{ background:transparent; border:none; box-shadow:none; }
+
+/* ------------------------------------------------------------ ресайз */
+.w-resize{ position:absolute; z-index:3; }
+.rz-n{ left:8px; right:8px; top:-3px; height:7px; cursor:ns-resize; }
+.rz-s{ left:8px; right:8px; bottom:-3px; height:7px; cursor:ns-resize; }
+.rz-w{ top:8px; bottom:8px; left:-3px; width:7px; cursor:ew-resize; }
+.rz-e{ top:8px; bottom:8px; right:-3px; width:7px; cursor:ew-resize; }
+.rz-nw{ left:-3px; top:-3px; width:14px; height:14px; cursor:nwse-resize; }
+.rz-ne{ right:-3px; top:-3px; width:14px; height:14px; cursor:nesw-resize; }
+.rz-sw{ left:-3px; bottom:-3px; width:14px; height:14px; cursor:nesw-resize; }
+.rz-se{ right:-3px; bottom:-3px; width:14px; height:14px; cursor:nwse-resize; }
+.window.maximized .w-resize{ display:none; }
+
+/* ------------------------------------------------------------ подсказка Snap */
+#snap-preview{
+  position:absolute; z-index:15; pointer-events:none;
+  border-radius:6px;
+  background:linear-gradient(180deg, rgba(160,215,255,.30), rgba(90,170,235,.22));
+  border:2px solid rgba(210,235,255,.85);
+  box-shadow: 0 0 30px rgba(120,200,255,.55), inset 0 0 40px rgba(180,225,255,.35);
+  transition: all .14s var(--ease-aero);
+  animation: bootFade .14s;
+}
+
+/* ------------------------------------------------------------ модальные диалоги */
+.dialog-backdrop{
+  position:absolute; inset:0; z-index:40;
+  background:rgba(8,18,30,.28); backdrop-filter: blur(1.5px);
+  display:flex; align-items:center; justify-content:center;
+  animation: bootFade .15s;
+}
+.dialog{
+  min-width:330px; max-width:520px; border-radius:7px; overflow:hidden;
+  background:linear-gradient(180deg,#fbfdff,#eaf2fa);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 24px 60px rgba(0,0,0,.6);
+  color:#16232e;
+  animation: winOpen .18s var(--ease-aero);
+}
+.dialog .d-title{
+  display:flex; align-items:center; gap:8px; padding:8px 10px;
+  font-size:12.5px; font-weight:600; color:#0f2231;
+  background:linear-gradient(180deg, rgba(224,240,253,.95), rgba(196,222,245,.9));
+  border-bottom:1px solid rgba(0,0,0,.14);
+}
+.dialog .d-body{ padding:18px 20px; font-size:13px; line-height:1.5; display:flex; gap:14px; align-items:flex-start; }
+.dialog .d-body .d-ico{ width:32px; height:32px; flex:none; }
+.dialog .d-foot{
+  display:flex; justify-content:flex-end; gap:8px; padding:10px 14px;
+  background:linear-gradient(180deg,#eef4fa,#e0eaf4); border-top:1px solid #cad8e6;
+}
+.dialog input.field{ width:100%; margin-top:10px; }
