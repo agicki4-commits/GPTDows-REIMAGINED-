@@ -33,7 +33,11 @@ function seed(){
   F5               — обновить содержимое папки
 
 Приятной работы!`),
-      'Заметки.txt': file('Список дел:\n1. Освоить GPTDows\n2. Поставить обои покрасивее\n3. Выиграть в сапёра\n')
+      'Заметки.txt': file('Список дел:\n1. Освоить GPTDows\n2. Поставить обои покрасивее\n3. Выиграть в сапёра\n'),
+      'подозрительный_файл.txt': file(
+`Этот файл содержит слово «вирус» — но не пугайся!
+Файл абсолютно безопасен и создан специально для проверки
+антивируса Avast. Открой Avast Antivirus и запусти сканирование.`)
     }),
     'Документы': dir({
       'Проекты': dir({
@@ -52,17 +56,46 @@ function seed(){
     'Загрузки': dir({}),
     'Windows': dir({
       'System32': dir({
-        'kernel.sys': file('// ядро GPTDows\n', 'system'),
-        'aero.dll':   file('// стекло и блики\n', 'system')
+        'kernel.sys':  file('// ядро GPTDows\n', 'system'),
+        'aero.dll':    file('// стекло и блики\n', 'system'),
+        'glass.dll':   file('// Aero Glass engine\n', 'system'),
+        'shell32.dll': file('// оболочка и иконки\n', 'system'),
+        'user32.dll':  file('// ввод и окна\n', 'system'),
+        'hal.dll':     file('// hardware abstraction layer\n', 'system')
       })
     })
   });
 }
 
+/** Щадящая миграция: добавить недостающие файлы, не трогая пользовательские. */
+function migrate(existing){
+  const fresh = seed();
+  // Подозрительный файл на рабочем столе
+  const desktop = existing?.children?.['Рабочий стол'];
+  const freshDesktop = fresh.children['Рабочий стол'];
+  if(desktop && !desktop.children['подозрительный_файл.txt'] && freshDesktop.children['подозрительный_файл.txt']){
+    desktop.children['подозрительный_файл.txt'] = JSON.parse(JSON.stringify(freshDesktop.children['подозрительный_файл.txt']));
+  }
+  // System32 dll
+  const win32 = existing?.children?.['Windows']?.children?.['System32'];
+  const freshWin32 = fresh.children['Windows'].children['System32'];
+  if(win32){
+    for(const [name, node] of Object.entries(freshWin32.children)){
+      if(!win32.children[name]){
+        win32.children[name] = JSON.parse(JSON.stringify(node));
+      }
+    }
+  }
+  return existing;
+}
+
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
-    if(raw) return JSON.parse(raw);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      return migrate(parsed);
+    }
   }catch{ /* повреждено — пересоздаём */ }
   return seed();
 }
@@ -152,7 +185,14 @@ export function mkdir(path){
   return true;
 }
 
+/** Защита: возвращает true для /Windows и всего внутри. */
+function isSysProtected(path){
+  const n = normalize(path).replace(/\/+$/, '');
+  return n === '/Windows' || n.startsWith('/Windows/');
+}
+
 export function remove(path){
+  if(isSysProtected(path)) return false;
   const p = parentOf(path), name = baseName(path);
   const parent = getNode(p);
   if(parent?.type !== 'dir' || !parent.children[name]) return false;
@@ -164,6 +204,7 @@ export function remove(path){
 }
 
 export function rename(path, newName){
+  if(isSysProtected(path)) return false;
   const p = parentOf(path), old = baseName(path);
   const parent = getNode(p);
   if(parent?.type !== 'dir' || !parent.children[old]) return false;
@@ -197,6 +238,7 @@ export function copy(src, destDir){
 }
 
 export function move(src, destDir){
+  if(isSysProtected(src)) return false;
   if(normalize(destDir).startsWith(normalize(src) + '/')) return false;   // в себя нельзя
   const node = getNode(src);
   const target = getNode(destDir);

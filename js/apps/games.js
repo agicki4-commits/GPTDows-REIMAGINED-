@@ -18,6 +18,7 @@ export function launch(args = {}){
 
   function showMenu(){
     cleanup?.(); cleanup = null;
+    delete root.dataset.captureKeys;
     win.setTitle('Игры');
     root.innerHTML = `
       <div class="gm-menu">
@@ -39,6 +40,7 @@ export function launch(args = {}){
   /* ==================================================================== Сапёр */
   function mines(){
     cleanup?.();
+    delete root.dataset.captureKeys;
     win.setTitle('Сапёр');
     const COLS = 12, ROWS = 12, MINES = 22;
     let grid = [], opened = 0, flags = 0, over = false, started = false, time = 0, timer = null;
@@ -164,6 +166,7 @@ export function launch(args = {}){
   /* =================================================================== Змейка */
   function snake(){
     cleanup?.();
+    root.dataset.captureKeys = '1';
     win.setTitle('Змейка');
     const SIZE = 20, CELL = 20;
     let snakeArr, dir, nextDir, food, score, best = +(localStorage.getItem('gptdows.snake.best') || 0);
@@ -309,6 +312,7 @@ export function launch(args = {}){
     };
     root.tabIndex = 0;
     root.addEventListener('keydown', onKey);
+    root.addEventListener('pointerdown', () => root.focus());
     setTimeout(() => root.focus(), 50);
     cv.addEventListener('click', () => root.focus());
 

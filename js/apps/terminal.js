@@ -198,14 +198,32 @@ export function launch(args = {}){
 
     rm(a){
       if(!a[0]){ print('Укажите путь', 'err'); return; }
-      print(fs.remove(resolve(a[0])) ? 'Удалено: ' + a[0] : 'Не найдено: ' + a[0],
-            fs.exists(resolve(a[0])) ? 'err' : 'ok');
+      const target = resolve(a[0]);
+      // Guard: защита системных путей
+      import('../core/guard.js').then(g => {
+        if(g.isProtected(target)){
+          print('Отказано в доступе: ' + target, 'err');
+          print(g.refuseText(target), 'warn');
+          return;
+        }
+        const ok = fs.remove(target);
+        print(ok ? 'Удалено: ' + a[0] : 'Не найдено: ' + a[0],
+              fs.exists(target) ? 'err' : 'ok');
+      });
     },
 
     mv(a){
       if(a.length < 2){ print('mv <из> <куда>', 'err'); return; }
-      print(fs.move(resolve(a[0]), resolve(a[1])) ? 'Перемещено' : 'Не удалось переместить',
-            'ok');
+      const src = resolve(a[0]);
+      const dest = resolve(a[1]);
+      import('../core/guard.js').then(g => {
+        if(g.isProtected(src)){
+          print('Отказано в доступе: ' + src, 'err');
+          print(g.refuseText(src), 'warn');
+          return;
+        }
+        print(fs.move(src, dest) ? 'Перемещено' : 'Не удалось переместить', 'ok');
+      });
     },
 
     cp(a){
@@ -254,7 +272,10 @@ export function launch(args = {}){
         ['ОС', 'GPTDows [REIMAGINED] 1.0'],
         ['Сборка', '7601.aero.glass'],
         ['Пользователь', state.user.name],
+        ['Имя ПК', state.pc?.name || 'GPTDOWS-PC'],
+        ['Рабочая группа', state.pc?.workgroup || 'РАБОЧАЯ ГРУППА'],
         ['Тема', `Aero (H=${state.accent.h}°)`],
+        ['HDR', state.display?.hdr ? 'Включён' : 'Выключен'],
         ['Разрешение', `${screen.width}×${screen.height}`],
         ['Браузер', navigator.userAgent.split(') ').at(-1) || navigator.userAgent],
         ['Ядер ЦП', navigator.hardwareConcurrency || '?'],
@@ -277,7 +298,7 @@ export function launch(args = {}){
         '     ▀█████████████▀   '
       ];
       const info = [
-        `${state.user.name}@gptdows`,
+        `${state.user.name}@${(state.pc?.name || 'GPTDOWS-PC').toLowerCase()}`,
         '─────────────────────',
         `ОС:       GPTDows [REIMAGINED]`,
         `Оболочка: Aero Shell 1.0`,

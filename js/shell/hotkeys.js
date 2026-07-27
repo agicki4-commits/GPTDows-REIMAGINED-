@@ -14,6 +14,8 @@ export function initHotkeys(){
 
 function typing(e){
   const t = e.target;
+  // Если приложение перехватило клавиатуру — глобальный поиск не срабатывает
+  if(t && t.closest && t.closest('[data-capture-keys]')) return true;
   return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
 }
 

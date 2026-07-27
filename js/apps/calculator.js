@@ -145,6 +145,8 @@ export function launch(){
 
   /* ------------------------------------------------------------ клавиатура */
   root.tabIndex = 0;
+  root.dataset.captureKeys = '1';
+  root.addEventListener('pointerdown', () => root.focus());
   root.addEventListener('keydown', (e) => {
     const map = { '/':'÷', '*':'×', '-':'−', '+':'+', 'Enter':'=', '=':'=', 'Escape':'C',
                   'Backspace':'⌫', '.':',', ',':',', '%':'%' };
